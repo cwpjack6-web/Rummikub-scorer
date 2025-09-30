@@ -1,0 +1,175 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+h1, h2 {
+    color: #0056b3;
+    text-align: center;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* --- 表單與按鈕 --- */
+.game-date-section {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.player-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    align-items: center;
+}
+
+.player-input input[type="text"],
+.player-input input[type="number"],
+input[type="month"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.player-input input[type="number"]:disabled {
+    background-color: #e9ecef;
+    color: #333;
+    font-weight: bold;
+    cursor: not-allowed;
+}
+
+.player-input label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+label { font-weight: bold; }
+
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 4px;
+    background-color: #007bff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+    margin-right: 10px;
+}
+button:hover { background-color: #0056b3; }
+
+#add-player-btn { background-color: #28a745; }
+#add-player-btn:hover { background-color: #1e7e34; }
+
+.remove-player-btn {
+    background-color: #dc3545;
+    padding: 5px 10px;
+    font-size: 12px;
+    margin-top: 0;
+}
+.remove-player-btn:hover { background-color: #c82333; }
+
+#export-csv-btn { background-color: #17a2b8; }
+#export-csv-btn:hover { background-color: #117a8b; }
+
+#load-history-btn { background-color: #6c757d; }
+#load-history-btn:hover { background-color: #5a6268; }
+
+#cancel-edit-btn { background-color: #6c757d; }
+#cancel-edit-btn:hover { background-color: #5a6268; }
+
+#view-month-stats-btn {
+    background-color: #5a6268;
+    flex: 0.5;
+    margin-top: 0;
+}
+#view-month-stats-btn:hover { background-color: #484e53; }
+
+hr { border: none; border-top: 1px solid #eee; margin: 20px 0; }
+
+/* --- 統計與歷史記錄 --- */
+.stats-buttons { margin-bottom: 20px; display: flex; gap: 15px; }
+.stats-buttons button { margin-top: 0; }
+#stats-output { margin-top: 20px; }
+
+.custom-month-selector {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+.custom-month-selector label {
+    flex-shrink: 0;
+}
+
+#game-history-list { margin-top: 20px; }
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+.history-info { flex: 1; min-width: 250px; }
+.history-info strong { color: #0056b3; }
+.history-actions button {
+    margin-left: 10px;
+    padding: 5px 10px;
+    font-size: 14px;
+    margin-top: 0;
+}
+
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+    white-space: nowrap; /* << 新增：防止皇冠換行 */
+}
+th { background-color: #007bff; color: white; }
+tr:nth-child(even) { background-color: #f2f2f2; }
+
+/* --- 模態視窗 (Modal) --- */
+.hidden { display: none !important; }
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-buttons { margin-top: 20px; text-align: right; }

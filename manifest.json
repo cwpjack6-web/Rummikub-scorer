@@ -1,0 +1,21 @@
+{
+    "name": "Rummikub 計分器",
+    "short_name": "Rummikub",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#0056b3",
+    "description": "一個用於記錄Rummikub分數和勝場的應用程式。",
+    "icons": [
+      {
+        "src": "icon-192.png",
+        "type": "image/png",
+        "sizes": "192x192"
+      },
+      {
+        "src": "icon-512.png",
+        "type": "image/png",
+        "sizes": "512x512"
+      }
+    ]
+}

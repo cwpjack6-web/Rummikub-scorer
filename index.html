@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rummikub 分數記錄器 (專業版)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Rummikub 分數 & 勝場記錄器</h1>
+
+        <!-- 遊戲記錄區 -->
+        <div class="card">
+            <h2>記錄一場新遊戲</h2>
+            <div class="game-date-section">
+                <label for="game-date">遊戲日期：</label>
+                <input type="date" id="game-date">
+            </div>
+            <hr>
+            <div id="players-wrapper">
+                <!-- 玩家輸入欄位將動態生成於此 -->
+            </div>
+            <button id="add-player-btn" type="button">＋ 新增玩家</button>
+            <button id="save-game-btn" type="button">儲存遊戲結果</button>
+        </div>
+
+        <!-- 統計數據區 -->
+        <div class="card">
+            <h2>查詢統計數據</h2>
+            <div class="stats-buttons">
+                <button data-period="today">今日統計</button>
+                <button data-period="month">本月統計</button>
+                <button data-period="total">總累積</button>
+            </div>
+            <!-- 新增的月份選擇區 -->
+            <div class="custom-month-selector">
+                <label for="month-selector">或選擇指定月份：</label>
+                <input type="month" id="month-selector">
+                <button id="view-month-stats-btn">查詢</button>
+            </div>
+            <div id="stats-output">
+                <p>請選擇一個時段來查看統計結果。</p>
+            </div>
+        </div>
+        
+        <!-- 遊戲歷史記錄區 -->
+        <div class="card">
+            <h2>遊戲歷史記錄</h2>
+            <button id="load-history-btn">載入/刷新遊戲記錄</button>
+            <div id="game-history-list"></div>
+        </div>
+
+        <!-- 數據管理區 -->
+        <div class="card">
+            <h2>數據管理</h2>
+            <button id="export-csv-btn">匯出所有數據 (CSV)</button>
+        </div>
+    </div>
+
+    <!-- 編輯遊戲的模態視窗 (預設隱藏) -->
+    <div id="edit-modal" class="modal-backdrop hidden">
+        <div class="modal-content">
+            <h2>編輯遊戲記錄</h2>
+            <div class="game-date-section">
+                <label for="edit-game-date">遊戲日期：</label>
+                <input type="date" id="edit-game-date">
+            </div>
+            <hr>
+            <div id="edit-players-wrapper"></div>
+            <div class="modal-buttons">
+                <button id="save-edit-btn">儲存變更</button>
+                <button id="cancel-edit-btn" type="button">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').then(registration => {
+                    console.log('SW registered: ', registration);
+                }).catch(registrationError => {
+                    console.log('SW registration failed: ', registrationError);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
